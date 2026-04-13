@@ -1,0 +1,7 @@
+playwright>=1.58
+beautifulsoup4>=4.12
+requests>=2.32
+tabulate>=0.10
+pyyaml>=6.0
+python-pptx>=1.0
+openpyxl>=3.1

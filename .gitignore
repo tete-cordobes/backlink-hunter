@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.env.*
+
+# Output
+output/
+resultados/
+*.log
+
+# Sensitive
+config/*.yaml
+!config/*.example.yaml
+*.credentials
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# Screenshots (too heavy for git)
+screenshots/
+*.png

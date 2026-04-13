@@ -1,0 +1,121 @@
+# ─────────────────────────────────────────────────────────
+# Backlink Hunter — client configuration template
+# Copy this to `client.<your-client>.yaml` and customize.
+# ─────────────────────────────────────────────────────────
+
+client:
+  name: "MyClient"
+  target: "myclient.com"
+  output_dir: "./output/myclient"
+
+# List of competitors to analyze
+# - domain: bare domain, no https:// or www.
+# - group: free-text label (e.g. "Spanish", "International")
+# - cap: max number of referring domains to scrape per competitor
+#   (use higher values for small competitors, cap at ~1500 for giants)
+competitors:
+  - domain: "competitor1.com"
+    group: "Spanish"
+    cap: 2000
+  - domain: "competitor2.es"
+    group: "Spanish"
+    cap: 2000
+  - domain: "competitor3.com"
+    group: "International"
+    cap: 1500
+  - domain: "bigcompetitor.com"
+    group: "International"
+    cap: 1500     # big domains (50K+ refdomains) should be capped
+
+# Ahrefs connection
+# You need to have a Chromium browser running with:
+#   --remote-debugging-port=9222
+# and be logged into Ahrefs in that browser.
+ahrefs:
+  cdp_url: "http://127.0.0.1:9222"
+  limit_per_page: 50
+  checkpoint_every: 5         # save progress every N pages
+  max_retries: 3
+  pause_between_pages: 3      # seconds
+  pause_between_domains: 5    # seconds
+
+# Linkuo marketplace integration (optional)
+# Credentials are read from environment variables:
+#   LINKUO_EMAIL="your@email.com"
+#   LINKUO_PASSWORD="your-password"
+# Never store credentials in config files.
+linkuo:
+  enabled: true
+  top_candidates: 300         # how many candidates to query in Linkuo
+  batch_size: 50              # Linkuo max per query
+
+# Analysis configuration
+analysis:
+  min_dr: 25
+  exclude_mega_platforms: true
+  exclude_pbn_patterns: true
+
+  # Semantic category weights for scoring
+  category_weights:
+    ai_chatbot: 3.0
+    customer_service: 2.5
+    saas: 2.0
+    directory: 2.5
+    marketing: 1.8
+    business: 1.5
+    tech_general: 1.2
+    unknown: 0.8
+
+  # Custom keyword lists for categorization (optional)
+  categories:
+    ai_chatbot:
+      - chatbot
+      - gpt
+      - llm
+      - conversational
+      - voicebot
+    customer_service:
+      - helpdesk
+      - crm
+      - customer-service
+      - soporte
+    saas:
+      - saas
+      - software
+      - platform
+      - cloud
+    marketing:
+      - marketing
+      - seo
+      - ecommerce
+      - growth
+    business:
+      - emprendedor
+      - pyme
+      - business
+      - enterprise
+
+# Package definitions — what CSV files to generate
+packages:
+  - name: "inicial"
+    description: "Quick wins, best value"
+    max_price: 200
+    top_n: 10
+    sort_by: "score"
+
+  - name: "tematico"
+    description: "Category-relevant, mid-budget"
+    max_price: 500
+    top_n: 25
+    only_categories:
+      - ai_chatbot
+      - customer_service
+      - saas
+      - marketing
+      - business
+    sort_by: "score"
+
+  - name: "premium"
+    description: "High authority links"
+    top_n: 15
+    sort_by: "dr"

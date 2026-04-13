@@ -1,0 +1,94 @@
+# Example config — based on a real consulting project for GuruSup
+# (AI Customer Support / WhatsApp Business automation)
+
+client:
+  name: "GuruSup"
+  target: "gurusup.com"
+  output_dir: "./output/gurusup"
+
+competitors:
+  # Spanish competitors (full scrape)
+  - domain: "hubtype.com"
+    group: "Spanish"
+    cap: 2000
+  - domain: "1millionbot.com"
+    group: "Spanish"
+    cap: 1500
+  - domain: "servicetonic.com"
+    group: "Spanish"
+    cap: 1500
+  - domain: "dialapplet.com"
+    group: "Spanish"
+    cap: 1500
+  - domain: "inbenta.com"
+    group: "Spanish"
+    cap: 6000
+  - domain: "whato.app"
+    group: "Spanish"
+    cap: 2000
+
+  # International (capped at 1500 — filter mega-platforms later)
+  - domain: "crisp.chat"
+    group: "International"
+    cap: 1500
+  - domain: "respond.io"
+    group: "International"
+    cap: 1500
+  - domain: "intercom.com"
+    group: "International"
+    cap: 1500
+  - domain: "tidio.com"
+    group: "International"
+    cap: 1500
+  - domain: "freshdesk.com"
+    group: "International"
+    cap: 1500
+
+ahrefs:
+  cdp_url: "http://127.0.0.1:9222"
+  limit_per_page: 50
+  checkpoint_every: 5
+  max_retries: 3
+  pause_between_pages: 3
+  pause_between_domains: 5
+
+linkuo:
+  enabled: true
+  top_candidates: 300
+  batch_size: 50
+
+analysis:
+  min_dr: 25
+  exclude_mega_platforms: true
+  exclude_pbn_patterns: true
+  category_weights:
+    ai_chatbot: 3.0
+    customer_service: 2.5
+    saas: 2.0
+    marketing: 1.8
+    business: 1.5
+    tech_general: 1.2
+    unknown: 0.8
+
+packages:
+  - name: "inicial"
+    description: "Quick wins, best value"
+    max_price: 200
+    top_n: 10
+    sort_by: "score"
+
+  - name: "tematico"
+    description: "AI / SaaS / Marketing / Business"
+    max_price: 500
+    top_n: 25
+    only_categories:
+      - ai_chatbot
+      - customer_service
+      - saas
+      - marketing
+      - business
+
+  - name: "premium"
+    description: "High authority (top 15 by DR)"
+    top_n: 15
+    sort_by: "dr"
